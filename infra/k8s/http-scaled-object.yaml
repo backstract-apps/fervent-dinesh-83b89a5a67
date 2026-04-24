@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fervent-dinesh-83b89a5a67-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-64929c-coll-96815326eb6a44229edadfa2a8354026/ # e.g. /infallible-naveen-... fervent-dinesh-83b89a5a67/
+  scaleTargetRef:
+    name: fervent-dinesh-83b89a5a67-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fervent-dinesh-83b89a5a67-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
